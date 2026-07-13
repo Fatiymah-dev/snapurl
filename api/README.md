@@ -1,24 +1,33 @@
-# README
+# Snapurl API
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Rails API backend for Snapurl, a URL shortener. Provides endpoints to create short links and resolve slugs back to their original URL.
 
-Things you may want to cover:
+## Requirements
 
-* Ruby version
+* Ruby 3.3.0
+* SQLite 3.8+
 
-* System dependencies
+## Setup
 
-* Configuration
+```bash
+bundle install
+bin/rails db:prepare
+bin/rails server
+```
 
-* Database creation
+The API runs on `http://localhost:3001` by default and expects the frontend at `http://localhost:3003` (see `config/initializers/cors.rb`).
 
-* Database initialization
+## Endpoints
 
-* How to run the test suite
+* `POST /links` — create a short link from `{ "link": { "original_url": "..." } }`
+* `GET /:slug` — resolve a slug to its original URL
 
-* Services (job queues, cache servers, search engines, etc.)
+## Testing
 
-* Deployment instructions
+```bash
+bin/rails test
+```
 
-* ...
+## Deployment
+
+Deployed via [Kamal](https://kamal-deploy.org). See `config/deploy.yml`.
